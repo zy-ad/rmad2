@@ -1,0 +1,586 @@
+/* ============================
+   VARIABLES & RESET
+============================ */
+:root {
+  --accent: #7cf03d; /* اللون الأخضر الرئيسي */
+  --bg: #ffffff; /* خلفية الموقع */
+  --card: #f4f4f4;
+  --muted: #555555;
+  --radius: 12px;
+  --container: 1200px;
+  --text: #111111;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo";
+}
+
+body {
+  font-family: "Cairo", Tahoma, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  direction: rtl;
+}
+
+/* ============================
+   CONTAINER
+============================ */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ============================
+   HEADER / NAV
+============================ */
+.site-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.site-header.scrolled {
+  transform: scale(1.02);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+}
+
+.brand img.logo {
+  height: 54px;
+  width: 54px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.nav {
+  display: flex;
+}
+
+.nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.nav a:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* زر الهامبرغر */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px;
+  background: var(--text);
+  border-radius: 3px;
+}
+
+/* ============================
+   HERO FULLSCREEN
+============================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: -1;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.lead {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.hero-cta .btn {
+  margin-right: 0.5rem;
+}
+
+.hero-features {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  color: var(--muted);
+}
+
+/* ============================
+   CAROUSEL / السلايدر
+============================ */
+.carousel {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 320px;
+  background: linear-gradient(135deg, rgba(124, 240, 61, 0.1), transparent);
+}
+
+.carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  transition: transform 0.6s ease;
+}
+
+.carousel img.active {
+  display: block;
+  animation: slideIn 0.8s ease;
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-size: 1.5rem;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.carousel-nav:hover {
+  background: #5fcc2c;
+}
+
+.carousel-nav.prev {
+  right: 8px;
+}
+.carousel-nav.next {
+  left: 8px;
+}
+
+/* ============================
+   ABOUT / من نحن
+============================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 4rem 2rem;
+}
+
+.about-img img {
+  width: 100%;
+  border-radius: var(--radius);
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+h1 {
+  color: #fff;
+}
+
+.about-img img:hover {
+  transform: scale(1.05);
+}
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+/* ============================
+   COLLECTIONS / النماذج
+============================ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.product-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.product-media img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.quick-view {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.quick-view:hover {
+  background: #5fcc2c;
+  transform: scale(1.05);
+}
+
+.product-body {
+  padding: 0.8rem;
+}
+
+.price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.center {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* ============================
+   MODAL / عرض سريع
+============================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.modal[aria-hidden="false"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-dialog {
+  background: #fff;
+  padding: 1rem;
+  border-radius: var(--radius);
+  max-width: 90%;
+  max-height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-dialog img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: var(--radius);
+}
+
+.modal-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: none;
+  border: none;
+  color: #111;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* ============================
+   CONTACT / تواصل
+============================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 4rem 2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+  margin-bottom: 1rem;
+}
+
+.contact-form button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background: #5fcc2c;
+}
+
+.contact-info li {
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+}
+
+/* ============================
+   FOOTER
+============================ */
+.site-footer {
+  background: var(--card);
+  padding: 3rem 2rem;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links ul li a,
+.footer-contact .socials a {
+  text-decoration: none;
+  color: var(--text);
+  margin-left: 10px;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover,
+.footer-contact .socials a:hover {
+  color: var(--accent);
+}
+
+/* ============================
+   BUTTONS
+============================ */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+/* ============================
+   ANIMATIONS / FADE-IN
+============================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.appear {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================
+   RESPONSIVE / الجوال
+============================ */
+@media (max-width: 992px) {
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .nav {
+    display: none;
+    position: absolute;
+    right: 1rem;
+    top: 60px;
+    background: #fff;
+    flex-direction: column;
+    width: 80%;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav.show {
+    display: flex;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav ul li {
+    border-bottom: 1px solid #eee;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.carousel {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  transition: opacity 0.5s ease;
+}
+
+.carousel img.active {
+  display: block;
+  opacity: 1;
+}
+
+/* النقاط أسفل الصور */
+.carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-dots span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.carousel-dots span.active {
+  width: 14px;
+  height: 14px;
+  background: #7cf03d;
+}
+p.lead {
+  color: #fff;
+}
+
+li {
+  color: #fff;
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>رماد — صناعة سعودية للملابس العصرية</title>
+    <meta
+      name="description"
+      content="رماد — ملابس حديثة صناعة سعودية. تصاميم عصرية وجودة مضمونة."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="logo.png" type="image/png" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand">
+          <img src="/img/رماد.png" alt="شعار رماد" class="logo" />
+        </a>
+        <button class="menu-btn nav-toggle" aria-label="قائمة">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav nav-links" id="nav">
+          <ul>
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#collections">نماذج الأزياء</a></li>
+            <li><a href="#contact">تواصل</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section id="hero" class="hero">
+      <img src="/img/الرئيسية.png" alt="Hero Image" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-grid">
+        <div class="hero-left fade-in">
+          <h1>رماد — ملابس حديثة<br />صناعة سعودية</h1>
+          <p class="lead">
+            تصاميم معاصرة، خامات مضمونة، وحرفية سعودية لكل يوم.
+          </p>
+          <div class="hero-cta">
+            <a href="#collections" class="btn primary">اطلع على النماذج</a>
+            <a href="#contact" class="btn ghost">تواصل معنا</a>
+          </div>
+          <ul class="hero-features">
+            <li>خامات مضمونة</li>
+            <li>تصميم عصري</li>
+            <li>شحن داخل السعودية</li>
+          </ul>
+        </div>
+        <div class="hero-right">
+          <div class="carousel" id="mainCarousel">
+            <img src="/img/عرض1.png" class="carousel-item active" alt="عرض 1" />
+            <img src="/img/عرض2.png" class="carousel-item" alt="عرض 2" />
+            <img src="/img/عرض3.png" class="carousel-item" alt="عرض 3" />
+            <div class="carousel-dots" id="carouselDots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about-grid fade-in">
+        <div class="about-img">
+          <img src="/img/من نحن.png" alt="عن رماد" />
+        </div>
+        <div class="about-content">
+          <h2>من نحن</h2>
+          <p>
+            رماد شركة سعودية متخصصة في تصميم وإنتاج ملابس عصرية عالية الجودة.
+            ندمج الذوق المعاصر مع لمسات من الحرفية المحلية لتقديم قطع تناسب
+            أسلوبك اليومي.
+          </p>
+          <ul class="stats">
+            <li>
+              <strong class="stat-number counter" data-target="5">0</strong
+              ><span>سنوات خبرة</span>
+            </li>
+            <li>
+              <strong class="stat-number counter" data-target="1200">0</strong
+              ><span>زبائن سعداء</span>
+            </li>
+            <li>
+              <strong class="stat-number counter" data-target="50">0</strong
+              ><span>موديلات</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections" class="collections fade-in">
+      <div class="container">
+        <h2>نماذج ملابس وأسعار</h2>
+        <p class="section-sub">
+          مجموعة مختارة من أحدث التصاميم — الأسعار تقريبية.
+        </p>
+        <div class="product-grid">
+          <article class="product-card product-slide fade-in active">
+            <div class="product-media">
+              <img src="/img/نموذج1.png" alt="منتج 1" />
+              <button class="quick-view" data-img="placeholder.png">عرض</button>
+            </div>
+            <div class="product-body">
+              <h3>طقم رمادي عصري</h3>
+              <p class="price">SAR 249</p>
+            </div>
+          </article>
+          <article class="product-card product-slide fade-in">
+            <div class="product-media">
+              <img src="/img/منتج2.png" alt="منتج 2" />
+              <button class="quick-view" data-img="placeholder.png">عرض</button>
+            </div>
+            <div class="product-body">
+              <h3>قميص كاجوال</h3>
+              <p class="price">SAR 119</p>
+            </div>
+          </article>
+          <article class="product-card product-slide fade-in">
+            <div class="product-media">
+              <img src="/img/منتج3.png" alt="منتج 3" />
+              <button class="quick-view" data-img="placeholder.png">عرض</button>
+            </div>
+            <div class="product-body">
+              <h3>جاكيت أنيق</h3>
+              <p class="price">SAR 399</p>
+            </div>
+          </article>
+          <article class="product-card product-slide fade-in">
+            <div class="product-media">
+              <img src="/img/منتج4.png" alt="منتج 4" />
+              <button class="quick-view" data-img="placeholder.png">عرض</button>
+            </div>
+            <div class="product-body">
+              <h3>بنطال مودرن</h3>
+              <p class="price">SAR 149</p>
+            </div>
+          </article>
+        </div>
+        <div class="center">
+          <a href="#contact" class="btn primary">اطلب الآن / استفسر</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-dialog">
+        <button id="modalClose" class="modal-close" aria-label="اغلاق">
+          ×
+        </button>
+        <img src="" alt="معاينة" id="modalImg" />
+      </div>
+    </div>
+
+    <section id="contact" class="contact fade-in">
+      <div class="container contact-grid">
+        <div>
+          <h2>تواصل معنا</h2>
+          <p>
+            للإستفسارات والطلبات: ارسل لنا رسالة أو استخدم روابط التواصل السريعة
+            في الأسفل.
+          </p>
+          <ul class="contact-info">
+            <li><strong>البريد:</strong> info@ramad.sa</li>
+            <li><strong>الهاتف:</strong> 05X-XXX-XXXX</li>
+            <li><strong>الموقع:</strong> السعودية</li>
+          </ul>
+          <div class="quick-links">
+            <a class="social" href="#">لنكد ان</a>
+            <a class="social" href="#">إنستجرام</a>
+            <a class="social" href="#">تويتر</a>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="return false;">
+          <label>الاسم<input type="text" placeholder="اسمك" required /></label>
+          <label
+            >البريد الالكتروني<input
+              type="email"
+              placeholder="your@mail.com"
+              required
+          /></label>
+          <label
+            >الرسالة<textarea
+              placeholder="اكتب رسالتك هنا"
+              rows="5"
+              required
+            ></textarea>
+          </label>
+          <button class="btn primary" type="submit">إرسال</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer fade-in">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="/img/رماد.png" alt="رماد" class="logo-sm" />
+          <p>© جميع الحقوق محفوظة — رماد 2025</p>
+        </div>
+        <div class="footer-links">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#collections">النماذج</a></li>
+            <li><a href="#contact">تواصل</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تابعنا</h4>
+          <div class="socials">
+            <a href="#">IG</a>
+            <a href="#">FA</a>
+            <a href="#">TW</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
